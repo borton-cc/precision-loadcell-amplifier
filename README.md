@@ -39,6 +39,7 @@ This project was designed with the **Borton EDA tool**: schematic, PCB layout, f
 precision-loadcell-amplifier.kicad_pro   project file
 precision-loadcell-amplifier.kicad_sch   schematic
 precision-loadcell-amplifier.kicad_pcb   PCB layout
+kicad10/                                 the same project saved for KiCad 10
 design/
   brief.md, brief.json, spec.toml        design brief and requirements
   bom.csv                                bill of materials with LCSC part numbers
@@ -52,7 +53,7 @@ firmware/loadcell/
   BENCH_TEST.md                          bring-up and accuracy test procedure
 ```
 
-Open `precision-loadcell-amplifier.kicad_pro` in Borton. The design files use the KiCad file format.
+Open `precision-loadcell-amplifier.kicad_pro` in Borton. To use stock KiCad 10, open `kicad10/precision-loadcell-amplifier.kicad_pro` instead.
 
 ## Ordering boards
 
