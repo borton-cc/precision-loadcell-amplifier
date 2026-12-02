@@ -1,0 +1,145 @@
+{
+  "borton": {
+    "assistant": {
+      "analysis": ".ac dec 20 10 10Meg",
+      "kind": "ac",
+      "models": [],
+      "name": "cm_filter",
+      "only": [
+        {
+          "path": "/a8e456e5-bd3f-44cb-8cb3-0bd67d903217",
+          "ref": "R1",
+          "uuid": "a8e456e5-bd3f-44cb-8cb3-0bd67d903217"
+        },
+        {
+          "path": "/316c8da2-9e0e-4d2c-ae35-3ff70b1150ef",
+          "ref": "R2",
+          "uuid": "316c8da2-9e0e-4d2c-ae35-3ff70b1150ef"
+        },
+        {
+          "path": "/fc70a2ce-fe47-40ee-a1c3-621e70281398",
+          "ref": "C1",
+          "uuid": "fc70a2ce-fe47-40ee-a1c3-621e70281398"
+        },
+        {
+          "path": "/fb092eca-8b2a-4aec-b835-135be90a6a73",
+          "ref": "C2",
+          "uuid": "fb092eca-8b2a-4aec-b835-135be90a6a73"
+        },
+        {
+          "path": "/b0eab83d-5d06-423b-897b-fa585bb3b33f",
+          "ref": "C3",
+          "uuid": "b0eab83d-5d06-423b-897b-fa585bb3b33f"
+        }
+      ],
+      "probes": [
+        "{net:/AINP}"
+      ],
+      "settings": {
+        "compatibility": "LT_PSPICE"
+      },
+      "targets": [
+        {
+          "by": "ngspice",
+          "commands": [
+            "let m_f3db_db = db(v({net:/AINP})/v({net:/SIG_P}))",
+            "let m_f3db_ref = m_f3db_db[0]",
+            "let m_f3db_rel = m_f3db_db - m_f3db_ref",
+            "meas ac m_f3db when m_f3db_rel=-3 fall=1"
+          ],
+          "fatal": false,
+          "if_none": "sweep_end",
+          "max": 18000.0,
+          "min": 14000.0,
+          "name": "f3db",
+          "result": "m_f3db",
+          "signal": "V({net:/AINP})",
+          "title": "f3db (bandwidth hz)",
+          "unit": "Hz",
+          "what": "bandwidth_hz"
+        },
+        {
+          "at": 100000.0,
+          "by": "ngspice",
+          "commands": [
+            "let m_att_100k_db = db(v({net:/AINP})/v({net:/SIG_P}))",
+            "meas ac m_att_100k find m_att_100k_db at=100000"
+          ],
+          "fatal": false,
+          "if_none": "",
+          "max": -15.0,
+          "name": "att_100k",
+          "result": "m_att_100k",
+          "signal": "V({net:/AINP})",
+          "title": "att_100k (gain db at)",
+          "unit": "dB",
+          "what": "gain_db_at"
+        }
+      ],
+      "testbench": [
+        "Vdrive_1 {net:/SIG_P} 0 DC 0 AC 1",
+        "Vdrive_2 {net:/SIG_N} 0 DC 0 AC 1"
+      ],
+      "title": "Input RC filter, common mode"
+    },
+    "format": 1,
+    "report": {
+      "ngspice": "",
+      "ran_at": "2026-12-02T11:55:14",
+      "stamp": "1cbbf7bdc492f3810bffde5f45eb8321db9f660c4ba7ba8d6395f97aceaaea66",
+      "values": {
+        "att_100k": {
+          "note": "",
+          "status": "pass",
+          "value": -16.07224
+        },
+        "f3db": {
+          "note": "",
+          "status": "pass",
+          "value": 15877.810000000001
+        }
+      }
+    },
+    "view": {
+      "assistant_view": "db59768ef6d223d78a3bcc94f116e650bc4cc8381998123a5897f7cbd3dae542",
+      "tuners": []
+    }
+  },
+  "custom_cursors": 2,
+  "last_sch_text_sim_command": "",
+  "tabs": [
+    {
+      "analysis": "AC",
+      "commands": [
+        ".ac dec 20 10 10Meg",
+        ".save all"
+      ],
+      "dottedSecondary": true,
+      "legend": {
+        "x": 849,
+        "y": 6
+      },
+      "margins": {
+        "bottom": 45,
+        "left": 70,
+        "right": 70,
+        "top": 30
+      },
+      "measurements": [],
+      "showGrid": true,
+      "smithMode": false,
+      "traces": [
+        {
+          "color": "rgb(228, 26, 28)",
+          "signal": "V(/AINP) (gain)",
+          "trace_type": 9,
+          "view": 0,
+          "yScaleView": 0
+        }
+      ],
+      "viewCount": 1
+    }
+  ],
+  "user_defined_signals": [],
+  "version": 8
+}

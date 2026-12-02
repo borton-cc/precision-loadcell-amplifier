@@ -1,0 +1,154 @@
+{
+ "simulations": [
+  {
+   "name": "diff_filter",
+   "kind": "ac",
+   "title": "Input RC filter, differential (SIG_P +0.5 / SIG_N -0.5, AINP = half of AINP-AINN)",
+   "refs": [
+    "R1",
+    "R2",
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "drive": [
+    {
+     "net": "/SIG_P",
+     "ac": 0.5
+    },
+    {
+     "net": "/SIG_N",
+     "ac": -0.5
+    }
+   ],
+   "probe": [
+    "/AINP"
+   ],
+   "sweep": {
+    "start": 1,
+    "stop": 1000000,
+    "points": 50
+   },
+   "measure": {
+    "f3db": {
+     "what": "bandwidth_hz",
+     "min": 684,
+     "max": 836
+    },
+    "att_20k": {
+     "what": "gain_db_at",
+     "at": 20000,
+     "max": -25
+    },
+    "loss_10hz": {
+     "what": "gain_db_at",
+     "at": 10,
+     "min": -0.01
+    }
+   }
+  },
+  {
+   "name": "cm_filter",
+   "kind": "ac",
+   "title": "Input RC filter, common mode",
+   "refs": [
+    "R1",
+    "R2",
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "drive": [
+    {
+     "net": "/SIG_P",
+     "ac": 1
+    },
+    {
+     "net": "/SIG_N",
+     "ac": 1
+    }
+   ],
+   "probe": [
+    "/AINP"
+   ],
+   "sweep": {
+    "start": 10,
+    "stop": 10000000,
+    "points": 50
+   },
+   "measure": {
+    "f3db": {
+     "what": "bandwidth_hz",
+     "min": 14000,
+     "max": 18000
+    },
+    "att_100k": {
+     "what": "gain_db_at",
+     "at": 100000,
+     "max": -15
+    }
+   }
+  }
+ ],
+ "agreed": {
+  "diff_filter": {
+   "f3db": {
+    "limits": [
+     684,
+     836
+    ],
+    "what": "bandwidth_hz",
+    "at": null,
+    "probe": null
+   },
+   "att_20k": {
+    "limits": [
+     null,
+     -25
+    ],
+    "what": "gain_db_at",
+    "at": 20000,
+    "probe": null
+   },
+   "loss_10hz": {
+    "limits": [
+     -0.01,
+     null
+    ],
+    "what": "gain_db_at",
+    "at": 10,
+    "probe": null
+   }
+  },
+  "cm_filter": {
+   "f3db": {
+    "limits": [
+     14000,
+     18000
+    ],
+    "what": "bandwidth_hz",
+    "at": null,
+    "probe": null
+   },
+   "att_100k": {
+    "limits": [
+     null,
+     -15
+    ],
+    "what": "gain_db_at",
+    "at": 100000,
+    "probe": null
+   }
+  }
+ },
+ "answers": [
+  {
+   "at": "2026-12-02T01:13:55",
+   "text": "Diff filter (Recommended), CM filter (Recommended)",
+   "for": [
+    "diff_filter",
+    "cm_filter"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "entry": {
+  "name": "cm_filter",
+  "kind": "ac",
+  "title": "Input RC filter, common mode",
+  "refs": [
+   "R1",
+   "R2",
+   "C1",
+   "C2",
+   "C3"
+  ],
+  "drive": [
+   {
+    "net": "/SIG_P",
+    "ac": 1
+   },
+   {
+    "net": "/SIG_N",
+    "ac": 1
+   }
+  ],
+  "probe": [
+   "/AINP"
+  ],
+  "sweep": {
+   "start": 10,
+   "stop": 10000000,
+   "points": 50
+  },
+  "measure": {
+   "f3db": {
+    "what": "bandwidth_hz",
+    "min": 14000,
+    "max": 18000
+   },
+   "att_100k": {
+    "what": "gain_db_at",
+    "at": 100000,
+    "max": -15
+   }
+  }
+ },
+ "measures": [
+  {
+   "name": "f3db",
+   "what": "bandwidth_hz",
+   "value": 15877.810000000001,
+   "unit": "Hz",
+   "min": 14000.0,
+   "max": 18000.0,
+   "ok": true,
+   "status": "pass",
+   "note": "",
+   "fatal": false
+  },
+  {
+   "name": "att_100k",
+   "what": "gain_db_at",
+   "value": -16.07224,
+   "unit": "dB",
+   "min": null,
+   "max": -15.0,
+   "ok": true,
+   "status": "pass",
+   "note": "",
+   "fatal": false
+  }
+ ],
+ "standins": {},
+ "ran_at": "2026-12-02T11:55:14",
+ "schematic_mtime": 1796190902.077372,
+ "chart": "sim/cm_filter.svg"
+}

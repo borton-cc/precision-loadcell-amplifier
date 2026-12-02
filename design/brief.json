@@ -1,0 +1,261 @@
+{
+ "title": "Precision Load-Cell Amplifier",
+ "goal": "Read a 4-wire 350 Ω strain-gauge load cell (0–2 mV/V) with ±0.1 % FS accuracy near motor noise, and report the filtered, calibrated weight over UART and I2C (slave).",
+ "blocks": [
+  "Power in: 12–24 V screw terminal -> 200 mA PTC -> SMAJ26CA TVS -> SS14 reverse diode",
+  "Pre-regulator: LM317 (DPAK) set to 6.9 V (220 Ω / 1 kΩ); takes the 24 V drop and heat, kept away from the ADC",
+  "Analog rail: LP2985A-5.0 low-noise LDO (30 µVrms, 10 nF bypass) -> +5VA = ADC AVDD and bridge excitation",
+  "Digital rail: HT7533 -> +3V3 for MCU and ADC DVDD",
+  "Bridge: EXC+ = +5VA, EXC- = GND at the terminal; REFP/REFN Kelvin-sensed from the terminal pins -> ratiometric, so excitation drift and noise cancel",
+  "Input filter: 1 kΩ 0.1 % per leg, 100 nF C0G differential (~800 Hz), 10 nF C0G to GND per leg (~16 kHz CM); reference gets a matched RC (100 Ω, 1 µF diff, 100 nF CM) per TI",
+  "ADC: ADS1232 24-bit Δ-Σ, PGA gain 128 strapped, 4.9152 MHz crystal so the 10 SPS sinc4 notches sit exactly on 50/60 Hz (>100 dB); SPEED, PDWN, TEMP driven by the MCU",
+  "MCU: STM32G030F6P6 reads ADC on SPI1 (PA5 SCLK, PA6 DRDY/DOUT), PA4 PDWN, PA0 SPEED, PA7 TEMP; USART2 PA2/PA3; I2C1 slave PA9/PA10 (4.7 k pull-ups); status LED PB0; SWD",
+  "Digital filtering (firmware): median-of-5 spike reject -> moving average / 1st-order IIR, tare, 2-point calibration, ADC offset self-cal"
+ ],
+ "interfaces": [
+  "J1 power: 2-pos 5.08 mm screw terminal, 12–24 V DC",
+  "J2 load cell: 5-pos 5.08 mm screw terminal: EXC+, SIG+, SIG-, EXC-, SHIELD (shield to GND at this single point)",
+  "J3 comms: 1x6 2.54 mm header: GND, 3V3 (ref only), UART TX, UART RX, I2C SDA, I2C SCL (3.3 V logic)",
+  "J4 SWD: 1x5 2.54 mm header: 3V3, SWDIO, SWCLK, NRST, GND"
+ ],
+ "decisions": [
+  "NT1/NT2 net ties split the excitation sense (REFP/REFN) from the excitation feed right at J2, so ratiometric reference sees the bridge voltage, not the trace drop"
+ ],
+ "open_questions": [
+  "Cable length to the load cell? Long runs might want 6-wire (sense) support",
+  "The before/after deliverable (noisy vs filtered reading with a known weight, measured accuracy) needs the built board on the bench; I can write the firmware and test procedure but cannot measure it"
+ ],
+ "plan": [
+  "Schematic in stages: power, ADC front end, MCU + connectors",
+  "Simulate the input RC filter (differential and common-mode attenuation at motor PWM frequencies)",
+  "JLC 2-layer setup, placement with analog/digital zoning, guard ring around the input pair, route, GND pour + stitching",
+  "Report, fab files, firmware with filtering + bench test procedure"
+ ],
+ "checks": [
+  "power.regulator",
+  "power.decoupling",
+  "i2c.pullups"
+ ],
+ "spec": {
+  "power": {
+   "input_v_min": 12,
+   "input_v_max": 26,
+   "max_current_a": 0.05
+  },
+  "loads": {
+   "+5VA": 0.018,
+   "+3V3": 0.01,
+   "VPRE": 0.04
+  },
+  "analog": {
+   "bridge_ohm": 350,
+   "sensitivity_mv_per_v": 2,
+   "excitation_v": 5,
+   "full_scale_mv": 10,
+   "adc_gain": 128,
+   "data_rate_sps": "10 (80 selectable)",
+   "target_accuracy_pct_fs": 0.1
+  },
+  "board": {
+   "layers": 2,
+   "width_mm": 60,
+   "height_mm": 45
+  },
+  "fab": {
+   "house": "JLCPCB",
+   "assembly": "SMD by JLC; screw terminals and headers hand-soldered"
+  }
+ },
+ "bom": [
+  {
+   "refs": "U1",
+   "function": "24-bit load-cell ADC",
+   "value": "ADS1232IPWR",
+   "lcsc": "C27919",
+   "identity": "bare IC, TSSOP-24 SMD"
+  },
+  {
+   "refs": "U2",
+   "function": "MCU",
+   "value": "STM32G030F6P6",
+   "lcsc": "C724040",
+   "identity": "bare IC, TSSOP-20 SMD"
+  },
+  {
+   "refs": "U3",
+   "function": "24 V pre-regulator, 6.9 V",
+   "value": "LM317 DPAK",
+   "lcsc": "C75510",
+   "symbol": "Regulator_Linear:LM317_TO-252",
+   "footprint": "Package_TO_SOT_SMD:TO-252-2",
+   "identity": "bare IC, TO-252 (DPAK) SMD"
+  },
+  {
+   "refs": "U4",
+   "function": "low-noise 5 V analog/excitation LDO",
+   "value": "LP2985A-50DBVR",
+   "lcsc": "C109382",
+   "symbol": "Regulator_Linear:LP2985-5.0",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "identity": "bare IC, SOT-23-5 SMD"
+  },
+  {
+   "refs": "U5",
+   "function": "3.3 V digital LDO",
+   "value": "HT7533-1",
+   "lcsc": "C14289",
+   "symbol": "Regulator_Linear:HT75xx-1-SOT89",
+   "footprint": "Package_TO_SOT_SMD:SOT-89-3",
+   "identity": "bare IC, SOT-89-3 SMD"
+  },
+  {
+   "refs": "Y1",
+   "function": "ADC clock (exact 50/60 Hz notches)",
+   "value": "4.9152MHz 20pF",
+   "lcsc": "C541974",
+   "symbol": "Device:Crystal",
+   "footprint": "Crystal:Crystal_SMD_HC49-SD",
+   "identity": "quartz crystal, HC-49S SMD, 11.4x4.7 mm"
+  },
+  {
+   "refs": "D1",
+   "function": "input surge TVS",
+   "value": "SMAJ26CA",
+   "lcsc": "C19077544",
+   "identity": "bidirectional TVS, SMA"
+  },
+  {
+   "refs": "D2",
+   "function": "reverse-polarity diode",
+   "value": "SS14",
+   "lcsc": "C2480",
+   "identity": "Schottky 40 V 1 A, SMA"
+  },
+  {
+   "refs": "F1",
+   "function": "input PTC fuse",
+   "value": "200mA 30V",
+   "lcsc": "C69680",
+   "symbol": "Device:Fuse",
+   "footprint": "Fuse:Fuse_1206_3216Metric",
+   "identity": "resettable PTC fuse, 1206 SMD"
+  },
+  {
+   "refs": "D3",
+   "function": "status LED",
+   "value": "green",
+   "lcsc": "C2297"
+  },
+  {
+   "refs": "R1,R2",
+   "function": "signal input filter series",
+   "value": "1k 0.1% 25ppm",
+   "lcsc": "C309080"
+  },
+  {
+   "refs": "R3,R4",
+   "function": "reference filter series",
+   "value": "100 0.1% 25ppm",
+   "lcsc": "C122970"
+  },
+  {
+   "refs": "C1,C7",
+   "function": "signal differential filter cap; PGA CAP pins",
+   "value": "100nF C0G 50V",
+   "lcsc": "C97946"
+  },
+  {
+   "refs": "C2,C3,C14",
+   "function": "signal common-mode filter caps; LP2985 noise bypass",
+   "value": "10nF C0G",
+   "lcsc": "C85973"
+  },
+  {
+   "refs": "C4",
+   "function": "reference differential filter cap",
+   "value": "1uF X7R 50V",
+   "lcsc": "C28323"
+  },
+  {
+   "refs": "C5,C6,C11,C16,C18,C20,C22,C23",
+   "function": "ref CM caps, decoupling, NRST",
+   "value": "100nF",
+   "lcsc": "C14663"
+  },
+  {
+   "refs": "C10",
+   "function": "input bulk",
+   "value": "10uF 50V",
+   "lcsc": "C13585"
+  },
+  {
+   "refs": "C12,C15,C17,C19,C21",
+   "function": "LDO outputs / AVDD / DVDD bulk",
+   "value": "10uF 25V",
+   "lcsc": "C15850"
+  },
+  {
+   "refs": "C13,C24",
+   "function": "LP2985 input, MCU bulk",
+   "value": "1uF 50V",
+   "lcsc": "C15849"
+  },
+  {
+   "refs": "R5,R11",
+   "function": "LM317 R1; LED resistor",
+   "value": "220",
+   "lcsc": "C22962"
+  },
+  {
+   "refs": "R6",
+   "function": "LM317 R2",
+   "value": "1k",
+   "lcsc": "C21190"
+  },
+  {
+   "refs": "R7,R8",
+   "function": "I2C pull-ups",
+   "value": "4.7k",
+   "lcsc": "C23162"
+  },
+  {
+   "refs": "J1",
+   "function": "power input",
+   "value": "2-pos 5.08mm screw terminal",
+   "symbol": "Connector:Screw_Terminal_01x02",
+   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+   "identity": "THT screw terminal, 2 pins, 5.08 mm pitch (Phoenix MKDS 1,5 compatible)"
+  },
+  {
+   "refs": "J2",
+   "function": "load cell",
+   "value": "5-pos 5.08mm screw terminal",
+   "symbol": "Connector:Screw_Terminal_01x05",
+   "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-5-5.08_1x05_P5.08mm_Horizontal",
+   "identity": "THT screw terminal, 5 pins, 5.08 mm pitch (Phoenix MKDS 1,5 compatible)"
+  },
+  {
+   "refs": "J3",
+   "function": "UART + I2C",
+   "value": "1x6 header",
+   "symbol": "Connector_Generic:Conn_01x06",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
+  },
+  {
+   "refs": "J4",
+   "function": "SWD",
+   "value": "1x5 header",
+   "symbol": "Connector_Generic:Conn_01x05",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical"
+  },
+  {
+   "refs": "NT1,NT2",
+   "function": "Kelvin sense ties for REFP/REFN at J2 (copper only, not purchased)",
+   "value": "net tie",
+   "symbol": "Device:NetTie_2",
+   "footprint": "NetTie:NetTie-2_SMD_Pad0.5mm",
+   "identity": "copper net-tie footprint, no part placed",
+   "notes": "exclude from assembly"
+  }
+ ]
+}

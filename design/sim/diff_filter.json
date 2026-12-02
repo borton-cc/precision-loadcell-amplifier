@@ -1,0 +1,91 @@
+{
+ "entry": {
+  "name": "diff_filter",
+  "kind": "ac",
+  "title": "Input RC filter, differential (SIG_P +0.5 / SIG_N -0.5, AINP = half of AINP-AINN)",
+  "refs": [
+   "R1",
+   "R2",
+   "C1",
+   "C2",
+   "C3"
+  ],
+  "drive": [
+   {
+    "net": "/SIG_P",
+    "ac": 0.5
+   },
+   {
+    "net": "/SIG_N",
+    "ac": -0.5
+   }
+  ],
+  "probe": [
+   "/AINP"
+  ],
+  "sweep": {
+   "start": 1,
+   "stop": 1000000,
+   "points": 50
+  },
+  "measure": {
+   "f3db": {
+    "what": "bandwidth_hz",
+    "min": 684,
+    "max": 836
+   },
+   "att_20k": {
+    "what": "gain_db_at",
+    "at": 20000,
+    "max": -25
+   },
+   "loss_10hz": {
+    "what": "gain_db_at",
+    "at": 10,
+    "min": -0.01
+   }
+  }
+ },
+ "measures": [
+  {
+   "name": "f3db",
+   "what": "bandwidth_hz",
+   "value": 756.206,
+   "unit": "Hz",
+   "min": 684.0,
+   "max": 836.0,
+   "ok": true,
+   "status": "pass",
+   "note": "",
+   "fatal": false
+  },
+  {
+   "name": "att_20k",
+   "what": "gain_db_at",
+   "value": -28.43368,
+   "unit": "dB",
+   "min": null,
+   "max": -25.0,
+   "ok": true,
+   "status": "pass",
+   "note": "",
+   "fatal": false
+  },
+  {
+   "name": "loss_10hz",
+   "what": "gain_db_at",
+   "value": -0.0007560401,
+   "unit": "dB",
+   "min": -0.01,
+   "max": null,
+   "ok": true,
+   "status": "pass",
+   "note": "",
+   "fatal": false
+  }
+ ],
+ "standins": {},
+ "ran_at": "2026-12-02T11:55:45",
+ "schematic_mtime": 1796190902.077372,
+ "chart": "sim/diff_filter.svg"
+}

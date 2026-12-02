@@ -1,0 +1,3340 @@
+{
+ "schema": 1,
+ "project": "precision-loadcell-amplifier",
+ "schematic": {
+  "files": {
+   "precision-loadcell-amplifier.kicad_sch": "1796152621:241239"
+  }
+ },
+ "run": {
+  "id": "892824d6",
+  "started": "2026-12-02T01:17:38",
+  "finished": "2026-12-02T01:21:54",
+  "state": "done",
+  "scope": "all",
+  "reason": "",
+  "reviewed": 35,
+  "total": 35,
+  "model": "claude-opus-5-5",
+  "beat": "2026-12-02T01:21:53"
+ },
+ "whole": {
+  "erc": [],
+  "rules": []
+ },
+ "changed": [
+  "d04879e53923",
+  "unused:/cfddc709-e496-41a8-909a-377fba019f47",
+  "0195e3e1d0a5",
+  "1edc12ee9c19"
+ ],
+ "rows": [
+  {
+   "id": "cc5437cf0fa9",
+   "content": "a47964adf40521b8925f1c7af3afbacef05b5b53",
+   "name": "+3V3",
+   "kind": "Power",
+   "part": null,
+   "pins": [
+    {
+     "ref": "C19",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "10uF 25V",
+     "nc": false
+    },
+    {
+     "ref": "C20",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "C21",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "10uF 25V",
+     "nc": false
+    },
+    {
+     "ref": "C22",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "C24",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "1uF 50V",
+     "nc": false
+    },
+    {
+     "ref": "J3",
+     "num": "2",
+     "pin": "Pin_2",
+     "type": "passive",
+     "part": "1x6 header",
+     "nc": false
+    },
+    {
+     "ref": "J4",
+     "num": "1",
+     "pin": "Pin_1",
+     "type": "passive",
+     "part": "1x5 header",
+     "nc": false
+    },
+    {
+     "ref": "R7",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "4.7k",
+     "nc": false
+    },
+    {
+     "ref": "R8",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "4.7k",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "1",
+     "pin": "DVDD",
+     "type": "power_in",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "19",
+     "pin": "GAIN0",
+     "type": "input",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "20",
+     "pin": "GAIN1",
+     "type": "input",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U2",
+     "num": "4",
+     "pin": "VDD",
+     "type": "power_in",
+     "part": "STM32G030F6P6",
+     "nc": false
+    },
+    {
+     "ref": "U5",
+     "num": "3",
+     "pin": "VOUT",
+     "type": "power_out",
+     "part": "HT7533-1",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "+3V3"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": [
+     "U1, U2 powered",
+     "U1 decoupled by C19",
+     "U2 decoupled by C19"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "3.3 V rail looks right",
+    "summary": "The 3.3 V regulator feeds the ADC digital supply, the MCU, both I2C pull-ups and the headers, and ties GAIN0 and GAIN1 high to set gain 128, which matches TI's weigh-scale example.",
+    "segments": [
+     {
+      "text": "DVDD accepts 3.3 V "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ". Tying GAIN0 and GAIN1 high selects gain 128, the same as TI's weigh-scale circuit "
+     },
+     {
+      "cite": 2
+     },
+     {
+      "text": ". There are 100nF capacitors on the rail, as the datasheet asks for each supply pin "
+     },
+     {
+      "cite": 3
+     },
+     {
+      "text": ". Make sure one sits right at U1 pin 1 and one at U2 VDD. Note that gain 128 also rules out the ADC's temperature sensor (see the TEMP net). I could not check the HT7533 or the STM32 supply limits because their datasheets were not provided."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 3,
+      "quote": "Digital power supply: 2.7V to 5.3V",
+      "check": "missing"
+     },
+     {
+      "n": 2,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 28,
+      "quote": "Gain = 128 is selected by tying the GAIN[1:0] pins to logic high (3V in this example).",
+      "check": "missing"
+     },
+     {
+      "n": 3,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 30,
+      "quote": "For both analog and digital power supplies, connect a 0.1-µF capacitor (X7R-dielectric ceramic) from the power-supply pins to the ground plane.",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "22a058de46bc",
+   "content": "3abe6007b2bb82b60b2211f51a858023233cb9b0",
+   "name": "+5VA",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "C15",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "10uF 25V",
+     "nc": false
+    },
+    {
+     "ref": "C17",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "10uF 25V",
+     "nc": false
+    },
+    {
+     "ref": "C18",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "J2",
+     "num": "1",
+     "pin": "Pin_1",
+     "type": "passive",
+     "part": "5-pos 5.08mm screw terminal",
+     "nc": false
+    },
+    {
+     "ref": "NT1",
+     "num": "1",
+     "pin": "1",
+     "type": "passive",
+     "part": "EXC+ sense",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "18",
+     "pin": "AVDD",
+     "type": "power_in",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U4",
+     "num": "5",
+     "pin": "VOUT",
+     "type": "power_out",
+     "part": "LP2985A-50DBVR",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "+5VA"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": [
+     "U1 powered",
+     "U1 decoupled by C15"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "5 V analog rail fine",
+    "summary": "The 5 V LDO powers AVDD and the load-cell excitation, with 10uF and 100nF decoupling, and an EXC+ sense net tie that presumably leads to REFP.",
+    "segments": [
+     {
+      "text": "AVDD accepts 5 V "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ". Driving the bridge from the same 5 V is TI's recommended setup. The excitation should also go to REFP so the measurement tracks the supply "
+     },
+     {
+      "cite": 2
+     },
+     {
+      "text": ". REFP is not on this net, so check that the other side of NT1 really goes to U1 pin 16 (REFP). Also check that U1 pin 15 (REFN) goes to the bridge's EXC− (ground). The LP2985 input headroom could not be checked without its datasheet. Small point: this is a power rail but it is set to the Signal net class."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 3,
+      "quote": "Analog power supply: 2.7V to 5.3V",
+      "check": "missing"
+     },
+     {
+      "n": 2,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 28,
+      "quote": "The bridge excitation voltage is connected to the ADC reference input pins (REFP, REFN).",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "20db1b7cfac3",
+   "content": "ae5d8b0933dcc751a5c6448ae8f8d44c604a1f06",
+   "name": "ADC_DOUT",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "U1",
+     "num": "24",
+     "pin": "~{DRDY}/DOUT",
+     "type": "output",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U2",
+     "num": "13",
+     "pin": "PA6",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/ADC_DOUT"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [],
+    "passed": [
+     "levels match: U1 3.3 V, U2 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Data line correctly joined",
+    "summary": "The ADC's combined data-ready and data-out pin goes to PA6, an MCU input that can also be the SPI data-in pin.",
+    "segments": [
+     {
+      "text": "This pin goes low when a reading is ready, then shifts the data out "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ". Both sides run at 3.3 V. Reading it needs firmware, but a plain input works and that is the default pin state. PA6 being SPI1 data-in comes from general STM32G0 knowledge, not a cited datasheet."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 22,
+      "quote": "indicates when new data are ready by going low.",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "b7389b32b841",
+   "content": "55bcd57cfbb56d96700b91fce948760a87931fad",
+   "name": "ADC_PDWN",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "U1",
+     "num": "22",
+     "pin": "~{PWDN}",
+     "type": "input",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U2",
+     "num": "11",
+     "pin": "PA4",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/ADC_PDWN"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [],
+    "passed": [
+     "levels match: U1 3.3 V, U2 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "firmware",
+    "verdict": "Needs power-up toggle in firmware",
+    "summary": "PWDN is driven by PA4, which is right, but the datasheet requires the processor to hold it low at power-up and then pulse it, and there is no pull-down to hold it low while the MCU resets.",
+    "segments": [
+     {
+      "text": "The datasheet wants PWDN held low until both supplies are stable "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ", and then toggled by the host "
+     },
+     {
+      "cite": 2
+     },
+     {
+      "text": ". There is no firmware yet to do this. While the MCU is in reset, PA4 floats. Consider adding a pull-down of about 100k on this net so the ADC stays held in reset until the firmware runs."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 26,
+      "quote": "At power-up, hold the PDWN pin low until after AVDD and DVDD have stabilized above the minimum specified voltage levels.",
+      "check": "missing"
+     },
+     {
+      "n": 2,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 26,
+      "quote": "Control PDWN by the host processor to provide the required power-on timing.",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "cc77fd3f76da",
+   "content": "daf1446270bbea19c223cd7304e60546cf3cb3bb",
+   "name": "ADC_SCLK",
+   "kind": "SPI",
+   "part": null,
+   "pins": [
+    {
+     "ref": "U1",
+     "num": "23",
+     "pin": "SCLK",
+     "type": "input",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U2",
+     "num": "12",
+     "pin": "PA5",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/ADC_SCLK"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [],
+    "passed": [
+     "levels match: U1 3.3 V, U2 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Clock line correctly joined",
+    "summary": "The ADC serial clock comes from PA5, which can also be the MCU's SPI clock pin, so the wiring is right.",
+    "segments": [
+     {
+      "text": "SCLK clocks data out on its rising edge "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ". The firmware must idle this line low: holding it high puts the ADC into standby "
+     },
+     {
+      "cite": 2
+     },
+     {
+      "text": ". Keep the trace short and clean, since glitches cause extra bit shifts."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 4,
+      "quote": "Serial clock: clock out data on the rising edge.",
+      "check": "missing"
+     },
+     {
+      "n": 2,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 24,
+      "quote": "SCLK must remain high to stay in standby mode.",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "e81cfd4c1a5b",
+   "content": "3d084a88c6e91d58e54b4dc54b9c9a45a9dc7217",
+   "name": "ADC_SPEED",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "U1",
+     "num": "21",
+     "pin": "SPEED",
+     "type": "input",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U2",
+     "num": "7",
+     "pin": "PA0",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/ADC_SPEED"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [],
+    "passed": [
+     "levels match: U1 3.3 V, U2 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "firmware",
+    "verdict": "Firmware must drive SPEED",
+    "summary": "SPEED is driven by PA0, so the data rate depends on firmware driving it, and the pin floats until then.",
+    "segments": [
+     {
+      "text": "Low gives 10 samples per second, which rejects 50 and 60 Hz mains noise. High gives 80 samples per second "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ". With no firmware, the rate is undefined. If you will always use 10 samples per second, tying SPEED to ground as TI does is simpler. Otherwise add a pull-down so the default is defined."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 22,
+      "quote": "When SPEED is low, the data rate is nominally 10 SPS.",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "0195e3e1d0a5",
+   "content": "c88abb8d2020d31532594b06c7ae762ba60e988d",
+   "name": "ADC_TEMP",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "U1",
+     "num": "7",
+     "pin": "TEMP",
+     "type": "input",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U2",
+     "num": "14",
+     "pin": "PA7",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/ADC_TEMP"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [],
+    "passed": [
+     "levels match: U1 3.3 V, U2 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "problem",
+    "verdict": "TEMP is useless and risky",
+    "summary": "Gain is wired to 128, where the temperature sensor cannot be used, and TEMP is on PA7, the usual SPI data-out pin, so any high level on it cuts the load cell off from the ADC.",
+    "segments": [
+     {
+      "text": "When TEMP is high, the ADC disconnects the analog inputs "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ". The sensor itself cannot be used at gain 128 "
+     },
+     {
+      "cite": 2
+     },
+     {
+      "text": ", and GAIN0 and GAIN1 are both tied to 3.3 V. If the firmware sets PA7 up as SPI data-out, or the pin floats, readings may come from the diodes instead of the bridge. Tie TEMP to ground as in TI's example, which frees PA7."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 16,
+      "quote": "By setting the TEMP pin high, the selected analog inputs are disconnected",
+      "check": "missing"
+     },
+     {
+      "n": 2,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 16,
+      "quote": "The temperature sensor function is impossible to use with PGA gain = 64 and 128.",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "7b625259beb4",
+   "content": "2ef1efb17952b08e87796661051952122d3f1031",
+   "name": "I2C_SCL",
+   "kind": "I²C",
+   "part": null,
+   "pins": [
+    {
+     "ref": "J3",
+     "num": "6",
+     "pin": "Pin_6",
+     "type": "passive",
+     "part": "1x6 header",
+     "nc": false
+    },
+    {
+     "ref": "R7",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "4.7k",
+     "nc": false
+    },
+    {
+     "ref": "U2",
+     "num": "16",
+     "pin": "PA9/PA11",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/I2C_SCL"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": [
+     "levels match: U2 3.3 V",
+     "pull-up 4.7k (R7) to +3V3"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "SCL with pull-up, fine",
+    "summary": "I2C clock goes from MCU pin 16 to the header, with a 4.7k pull-up to 3.3 V.",
+    "segments": [
+     {
+      "text": "The 4.7k pull-up to 3.3 V suits standard and fast I2C. Pin 16 is shared by PA9 and PA11, and both can carry an I2C clock. The firmware must pick one and leave the other as an input. I could not cite this because the STM32G030 datasheet was not provided, and there is no firmware to check."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "8a8b8e623154",
+   "content": "d0e2cabb0ef6237c31945a3ccfe894a361987baf",
+   "name": "I2C_SDA",
+   "kind": "I²C",
+   "part": null,
+   "pins": [
+    {
+     "ref": "J3",
+     "num": "5",
+     "pin": "Pin_5",
+     "type": "passive",
+     "part": "1x6 header",
+     "nc": false
+    },
+    {
+     "ref": "R8",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "4.7k",
+     "nc": false
+    },
+    {
+     "ref": "U2",
+     "num": "17",
+     "pin": "PA10/PA12",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/I2C_SDA"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": [
+     "levels match: U2 3.3 V",
+     "pull-up 4.7k (R8) to +3V3"
+    ]
+   },
+   "ai": {
+    "status": "firmware",
+    "verdict": "Right pin, needs remap",
+    "summary": "PA10 can carry I2C1 data and the 4.7k pull-up to 3.3 V is fine, but the firmware must switch pin 17 from PA12 to PA10 and pick the I2C function.",
+    "segments": [
+     {
+      "text": "On the 20-pin STM32G030, pin 17 is shared by PA12 and PA10, and PA12 is the default. PA10 can be I2C1 data; PA12 cannot. The firmware must set the remap bit that moves pin 17 to PA10 and pick the I2C function for it. There is no firmware yet, so this is not done. The 4.7k pull-up to 3.3 V suits normal and fast I2C. Check that I2C_SCL is on pin 16 with the matching PA11-to-PA9 remap, and that J3 pin 5 is the data pin of the cable. I had no datasheet, so none of this is cited."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "6cf717f08b48",
+   "content": "2805ff0b9d737edf22118f8ca1757ae0669abf74",
+   "name": "LED",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "R11",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "220",
+     "nc": false
+    },
+    {
+     "ref": "U2",
+     "num": "15",
+     "pin": "PA8/PB0/PB1/PB2",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/LED"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no Vf/current rating (no LCSC code or catalog entry; part_facts can add vf_v and if_max_a)"
+     }
+    ],
+    "passed": [
+     "levels match: U2 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "firmware",
+    "verdict": "Fine; firmware sets output",
+    "summary": "Any GPIO on pin 15 can drive the LED through 220 ohm, but the firmware must make one of PA8/PB0/PB1/PB2 an output and leave the other three as inputs.",
+    "segments": [
+     {
+      "text": "Pin 15 joins PA8, PB0, PB1 and PB2 inside the package. Only one of them should be an output; the other three should stay as inputs so they do not fight it. At 3.3 V with 220 ohm, the LED current is a few milliamps, which a GPIO pin can drive. There is no firmware yet, so it does not set this up. Check the LED's rating, since the rules had no data for it."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "b81676ad46c2",
+   "content": "cbc063f7932c3cd2cd8b27750f85de09b081ff8d",
+   "name": "NRST",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "C23",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "J4",
+     "num": "4",
+     "pin": "Pin_4",
+     "type": "passive",
+     "part": "1x5 header",
+     "nc": false
+    },
+    {
+     "ref": "U2",
+     "num": "6",
+     "pin": "NRST",
+     "type": "input",
+     "part": "STM32G030F6P6",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/NRST"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": [
+     "levels match: U2 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Standard reset with capacitor",
+    "summary": "NRST has the usual 100 nF capacitor to ground and goes to the debug header, so the debugger can reset the chip.",
+    "segments": [
+     {
+      "text": "NRST has an internal pull-up. A 100 nF capacitor to ground is the usual way to filter it. Bringing it to J4 pin 4 lets the debugger reset the chip. Leave the option setting for NRST at its default (reset pin), not GPIO. Check that C23's other end goes to ground."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "f3948af9237a",
+   "content": "3188d3ec7cec16bfa33bff0dc7b63003ee46f956",
+   "name": "REFN",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "C4",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "1uF X7R 50V",
+     "nc": false
+    },
+    {
+     "ref": "C6",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "R4",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "100 0.1% 25ppm",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "15",
+     "pin": "REFN",
+     "type": "input",
+     "part": "ADS1232IPWR",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/REFN"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": [
+     "levels match: U1 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Filtered reference low side",
+    "summary": "REFN looks like the low side of an RC filter: 100 ohm from ground, 100 nF to ground, and 1 uF across to REFP, which suits a ratiometric bridge reference.",
+    "segments": [
+     {
+      "text": "The ADS1232 needs REFN at or near ground, at least about 0.5 V below REFP, and within its input range. A 100 ohm series resistor with 1 uF across the reference and 100 nF to ground is a normal filter. The reference input current is small, so the drop across 100 ohm is tiny. Check that R4's other end goes to analog ground at the bridge's excitation return, and that C4's other end goes to REFP. I did not trace those ends."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "d1a737f13e03",
+   "content": "1993b7c92080da8f6680cbd210e2d1085073cce6",
+   "name": "SIG_N",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "J2",
+     "num": "3",
+     "pin": "Pin_3",
+     "type": "passive",
+     "part": "5-pos 5.08mm screw terminal",
+     "nc": false
+    },
+    {
+     "ref": "R2",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "1k 0.1% 25ppm",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/SIG_N"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "none",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": []
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Bridge minus to filter",
+    "summary": "The bridge's negative output from J2 pin 3 goes into a 1k precision resistor, the usual start of the input filter for the ADC's negative input.",
+    "segments": [
+     {
+      "text": "A 1k series resistor on each signal line, matched with 0.1% parts, is the usual input filter for the ADS1232. The ADC's input current is small, so 1k adds very little error. Check that J2 pin 3 matches the load cell's colour code (often white for signal minus). Also check that R2's other end reaches AINN1 through the filter capacitors that the simulations use."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "a63c81906b01",
+   "content": "958f02137f14a2c119aa014fd9b213bb18cb6e08",
+   "name": "SIG_P",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "J2",
+     "num": "2",
+     "pin": "Pin_2",
+     "type": "passive",
+     "part": "5-pos 5.08mm screw terminal",
+     "nc": false
+    },
+    {
+     "ref": "R1",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "1k 0.1% 25ppm",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/SIG_P"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "none",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": []
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Bridge plus to filter",
+    "summary": "The bridge's positive output from J2 pin 2 goes into a 1k precision resistor that matches R2, feeding the ADC's positive input.",
+    "segments": [
+     {
+      "text": "It matches SIG_N: 1k, 0.1%, 25 ppm, so the two sides stay balanced. Check that J2 pin 2 matches the load cell's signal-plus wire (often green). Also check that R1's other end reaches AINP1."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "239e107d379d",
+   "content": "e9dc14d299242ec330194d50a77e8170deb87b11",
+   "name": "SWCLK",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "J4",
+     "num": "3",
+     "pin": "Pin_3",
+     "type": "passive",
+     "part": "1x5 header",
+     "nc": false
+    },
+    {
+     "ref": "U2",
+     "num": "19",
+     "pin": "PA14/PA15",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/SWCLK"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [],
+    "passed": [
+     "levels match: U2 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "SWCLK correct; note BOOT0",
+    "summary": "Pin 19 carries PA14, the default SWCLK, to the debug header, but PA14 also acts as BOOT0 when the option settings choose the pin for boot.",
+    "segments": [
+     {
+      "text": "PA14 is SWCLK after reset, so debugging works without any setup. On the STM32G0, PA14 is also BOOT0. If the option settings choose the pin for boot instead of the option bit, its level at reset picks the boot source. Factory parts normally use the option bit, so this is a note, not a fault. PA15 is on the same pin and must stay an input."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "1769da5d44f3",
+   "content": "60a02c14fe795be633aa8b44dadb87db065d4387",
+   "name": "SWDIO",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "J4",
+     "num": "2",
+     "pin": "Pin_2",
+     "type": "passive",
+     "part": "1x5 header",
+     "nc": false
+    },
+    {
+     "ref": "U2",
+     "num": "18",
+     "pin": "PA13",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/SWDIO"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [],
+    "passed": [
+     "levels match: U2 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "SWDIO correctly wired",
+    "summary": "PA13 is the default SWDIO and goes straight to the debug header; its internal pull-up is on after reset.",
+    "segments": [
+     {
+      "text": "PA13 is SWDIO after reset and has an internal pull-up, so it needs no outside parts. Keep the firmware from using PA13 or PA14 for anything else, or the debugger will lose the chip."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "512c7b8cc053",
+   "content": "6dcfffc6d7ba62f1ba2f72a46cafc9fc4a364841",
+   "name": "UART_RX",
+   "kind": "UART",
+   "part": null,
+   "pins": [
+    {
+     "ref": "J3",
+     "num": "4",
+     "pin": "Pin_4",
+     "type": "passive",
+     "part": "1x6 header",
+     "nc": false
+    },
+    {
+     "ref": "U2",
+     "num": "10",
+     "pin": "PA3",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/UART_RX"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [],
+    "passed": [
+     "levels match: U2 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "PA3 receive to header pin 4",
+    "summary": "PA3 is the STM32G030's USART2 receive pin, so header pin 4 is where the adapter's TX wire must go.",
+    "segments": [
+     {
+      "text": "On the STM32G030, PA3 can be USART2_RX, so this net is the board's receive line. This is from memory, because no STM32 datasheet was available to check. The adapter's TX wire must land on J3 pin 4. J3's pin order is custom (a standard FTDI header has power on pin 3), so label the header with which pin the board receives on. No firmware files were provided. The firmware must set PA3 to its USART function."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "c7ce81e43220",
+   "content": "96bff4f81a61403f04a129963943cfb5b70b044c",
+   "name": "UART_TX",
+   "kind": "UART",
+   "part": null,
+   "pins": [
+    {
+     "ref": "J3",
+     "num": "3",
+     "pin": "Pin_3",
+     "type": "passive",
+     "part": "1x6 header",
+     "nc": false
+    },
+    {
+     "ref": "U2",
+     "num": "9",
+     "pin": "PA2",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/UART_TX"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [],
+    "passed": [
+     "levels match: U2 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "PA2 transmit to header pin 3",
+    "summary": "PA2 is the STM32G030's USART2 transmit pin, so header pin 3 carries the board's TX to the adapter's RX.",
+    "segments": [
+     {
+      "text": "PA2 can be USART2_TX on the STM32G030. This is from memory, because no STM32 datasheet was available. TX and RX are not swapped as long as the adapter's RX wire goes to J3 pin 3. The firmware must set PA2 to its USART function, and no firmware was provided."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "677874a2688e",
+   "content": "1fcedccfb53f1bce1e302f98bf010d4d93179b4b",
+   "name": "VIN",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "C10",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "10uF 50V",
+     "nc": false
+    },
+    {
+     "ref": "C11",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "D2",
+     "num": "1",
+     "pin": "K",
+     "type": "passive",
+     "part": "SS14",
+     "nc": false
+    },
+    {
+     "ref": "U3",
+     "num": "3",
+     "pin": "VI",
+     "type": "power_in",
+     "part": "LM317 DPAK",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/VIN"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": [
+     "U3 powered",
+     "U3 decoupled by C10"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "LM317 input properly decoupled",
+    "summary": "The diode-protected input feeds the LM317 input, with 10 µF and 100 nF capacitors close by.",
+    "segments": [
+     {
+      "text": "D2's cathode feeds VI, so D2 acts as a series reverse-polarity diode. C10 is rated 50 V, which is well above the 26 V TVS clamp. The LM317 needs about 2.5 to 3 V of headroom above the roughly 6.9 V VPRE rail. Together with D2's drop, the supply input must stay above about 10 V. Please confirm that matches your supply range."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "9626c2e904aa",
+   "content": "58d738116882e8fddef27a7770d5b37a1d3b97fe",
+   "name": "VIN_RAW",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "F1",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "200mA 30V",
+     "nc": false
+    },
+    {
+     "ref": "J1",
+     "num": "1",
+     "pin": "Pin_1",
+     "type": "passive",
+     "part": "2-pos 5.08mm screw terminal",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/VIN_RAW"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "none",
+    "items": [],
+    "passed": []
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Terminal to fuse, fine",
+    "summary": "The input terminal goes straight to the 200 mA fuse, and the TVS sits after the fuse, which is the right order.",
+    "segments": [
+     {
+      "text": "J1 pin 1 goes only to F1. D1, the SMAJ26CA, connects after the fuse, so a sustained overvoltage will blow the fuse rather than destroy the TVS. A 200 mA fuse is enough for an ADC, a small MCU and the bridge excitation."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "bcdf2912b663",
+   "content": "5c5e6b515845817bdc0a0713bded4c1c29212861",
+   "name": "VPRE",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "C12",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "10uF 25V",
+     "nc": false
+    },
+    {
+     "ref": "C13",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "1uF 50V",
+     "nc": false
+    },
+    {
+     "ref": "C16",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "R5",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "220",
+     "nc": false
+    },
+    {
+     "ref": "U3",
+     "num": "2",
+     "pin": "VO",
+     "type": "power_out",
+     "part": "LM317 DPAK",
+     "nc": false
+    },
+    {
+     "ref": "U4",
+     "num": "1",
+     "pin": "VIN",
+     "type": "power_in",
+     "part": "LP2985A-50DBVR",
+     "nc": false
+    },
+    {
+     "ref": "U4",
+     "num": "3",
+     "pin": "ON/~{OFF}",
+     "type": "input",
+     "part": "LP2985A-50DBVR",
+     "nc": false
+    },
+    {
+     "ref": "U5",
+     "num": "2",
+     "pin": "VIN",
+     "type": "power_in",
+     "part": "HT7533-1",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "/VPRE"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": [
+     "U4, U5 powered",
+     "U4 decoupled by C12",
+     "U5 decoupled by C12"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "About 6.9 V pre-regulator rail",
+    "summary": "The LM317 output, set by R5 (220 Ω) and R6 (1 kΩ) to about 6.9 V, feeds both downstream regulators, with the LP2985 tied on.",
+    "segments": [
+     {
+      "text": "Taking R5 as the output-to-ADJ resistor and R6 as ADJ-to-ground, the output is 1.25 × (1 + 1000/220), about 6.9 V. That is enough headroom for the 5 V LP2985 and within the input limits of the LP2985 and HT7533. R5 also draws about 5.7 mA, which meets the LM317's minimum load. Tying ON/OFF to VIN keeps U4 always on, which is allowed. These figures are from memory, because no LM317, LP2985 or HT7533 datasheet was available."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "1edc12ee9c19",
+   "content": "4e10be78397a046cc3dea53227d510f72e83e3c3",
+   "name": "GND",
+   "kind": "Power",
+   "part": null,
+   "pins": [
+    {
+     "ref": "C2",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "10nF C0G",
+     "nc": false
+    },
+    {
+     "ref": "C3",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "10nF C0G",
+     "nc": false
+    },
+    {
+     "ref": "C5",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "C6",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "C10",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "10uF 50V",
+     "nc": false
+    },
+    {
+     "ref": "C11",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "C12",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "10uF 25V",
+     "nc": false
+    },
+    {
+     "ref": "C13",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "1uF 50V",
+     "nc": false
+    },
+    {
+     "ref": "C14",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "10nF C0G",
+     "nc": false
+    },
+    {
+     "ref": "C15",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "10uF 25V",
+     "nc": false
+    },
+    {
+     "ref": "C16",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "C17",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "10uF 25V",
+     "nc": false
+    },
+    {
+     "ref": "C18",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "C19",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "10uF 25V",
+     "nc": false
+    },
+    {
+     "ref": "C20",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "C21",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "10uF 25V",
+     "nc": false
+    },
+    {
+     "ref": "C22",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "C23",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "C24",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "1uF 50V",
+     "nc": false
+    },
+    {
+     "ref": "D1",
+     "num": "1",
+     "pin": "A1",
+     "type": "passive",
+     "part": "SMAJ26CA",
+     "nc": false
+    },
+    {
+     "ref": "D3",
+     "num": "1",
+     "pin": "K",
+     "type": "passive",
+     "part": "green",
+     "nc": false
+    },
+    {
+     "ref": "J1",
+     "num": "2",
+     "pin": "Pin_2",
+     "type": "passive",
+     "part": "2-pos 5.08mm screw terminal",
+     "nc": false
+    },
+    {
+     "ref": "J2",
+     "num": "4",
+     "pin": "Pin_4",
+     "type": "passive",
+     "part": "5-pos 5.08mm screw terminal",
+     "nc": false
+    },
+    {
+     "ref": "J2",
+     "num": "5",
+     "pin": "Pin_5",
+     "type": "passive",
+     "part": "5-pos 5.08mm screw terminal",
+     "nc": false
+    },
+    {
+     "ref": "J3",
+     "num": "1",
+     "pin": "Pin_1",
+     "type": "passive",
+     "part": "1x6 header",
+     "nc": false
+    },
+    {
+     "ref": "J4",
+     "num": "5",
+     "pin": "Pin_5",
+     "type": "passive",
+     "part": "1x5 header",
+     "nc": false
+    },
+    {
+     "ref": "NT2",
+     "num": "1",
+     "pin": "1",
+     "type": "passive",
+     "part": "EXC- sense",
+     "nc": false
+    },
+    {
+     "ref": "R6",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "1k",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "2",
+     "pin": "DGND",
+     "type": "power_in",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "5",
+     "pin": "DGND",
+     "type": "power_in",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "6",
+     "pin": "DGND",
+     "type": "power_in",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "8",
+     "pin": "A0",
+     "type": "input",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "13",
+     "pin": "AINN2",
+     "type": "input",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "14",
+     "pin": "AINP2",
+     "type": "input",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "17",
+     "pin": "AGND",
+     "type": "power_in",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "U2",
+     "num": "5",
+     "pin": "VSS",
+     "type": "power_in",
+     "part": "STM32G030F6P6",
+     "nc": false
+    },
+    {
+     "ref": "U4",
+     "num": "2",
+     "pin": "GND",
+     "type": "power_in",
+     "part": "LP2985A-50DBVR",
+     "nc": false
+    },
+    {
+     "ref": "U5",
+     "num": "1",
+     "pin": "GND",
+     "type": "power_in",
+     "part": "HT7533-1",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "GND"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no Vf/current rating (no LCSC code or catalog entry; part_facts can add vf_v and if_max_a)"
+     }
+    ],
+    "passed": [
+     "U1, U2, U4, U5 powered"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Ground and strap pins correct",
+    "summary": "All of the ADS1232's ground pins are on GND, A0 low selects channel 1, and the unused channel 2 inputs are tied to ground.",
+    "segments": [
+     {
+      "text": "Pins 2, 5 and 6 are the ADS1232's digital grounds "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": " and pin 17 is its analog ground "
+     },
+     {
+      "cite": 2
+     },
+     {
+      "text": ". Both are on GND, along with U2 VSS and the regulator grounds. A0 is an input that picks the channel "
+     },
+     {
+      "cite": 3
+     },
+     {
+      "text": "; holding it low fixes the converter on channel 1, so the board can only read channel 1. Tying AINP2 and AINN2 to ground is a safe way to park the unused channel. Analog and digital grounds share one net, so take care with the ground layout near U1."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 3,
+      "quote": "Digital ground",
+      "check": "missing"
+     },
+     {
+      "n": 2,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 3,
+      "quote": "Analog ground",
+      "check": "missing"
+     },
+     {
+      "n": 3,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 3,
+      "quote": "Input MUX select pins.",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "b709dc8e73d8",
+   "content": "6e0ace9db9247e84f7ea49fef3a232cef28e1b4f",
+   "name": "Net-(C7-Pad1)",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "C7",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF C0G 50V",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "9",
+     "pin": "CAP",
+     "type": "passive",
+     "part": "ADS1232IPWR",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "Net-(C7-Pad1)"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": [
+     "levels match: U1 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "PGA bypass capacitor correct",
+    "summary": "C7, a 100 nF C0G capacitor, sits across CAP pins 9 and 10, exactly as the datasheet asks.",
+    "segments": [
+     {
+      "text": "The datasheet asks for a 0.1 µF capacitor between the two CAP pins "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ". C7 pin 1 is on pin 9."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 3,
+      "quote": "PGA bypass, connect a 0.1μF capacitor across pins 9 and 10",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "5f6a796486c8",
+   "content": "b60232464cfc16e94244799c22759966a9e35c46",
+   "name": "Net-(C7-Pad2)",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "C7",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF C0G 50V",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "10",
+     "pin": "CAP",
+     "type": "passive",
+     "part": "ADS1232IPWR",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "Net-(C7-Pad2)"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": [
+     "levels match: U1 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "PGA bypass capacitor correct",
+    "summary": "C7 pin 2 lands on CAP pin 10, completing the 0.1 µF capacitor across pins 9 and 10.",
+    "segments": [
+     {
+      "text": "This is the other side of the PGA bypass capacitor the datasheet asks for "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ". A C0G part is a good choice here."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 3,
+      "quote": "PGA bypass, connect a 0.1μF capacitor across pins 9 and 10",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "aaf7f91c593c",
+   "content": "30308512871a003c5101435517690c4ad3e85382",
+   "name": "Net-(D1-A2)",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "D1",
+     "num": "2",
+     "pin": "A2",
+     "type": "passive",
+     "part": "SMAJ26CA",
+     "nc": false
+    },
+    {
+     "ref": "D2",
+     "num": "2",
+     "pin": "A",
+     "type": "passive",
+     "part": "SS14",
+     "nc": false
+    },
+    {
+     "ref": "F1",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "200mA 30V",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "Net-(D1-A2)"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "none",
+    "items": [],
+    "passed": []
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Input protection looks right",
+    "summary": "The fuse output feeds both the surge diode D1 and the anode of the series Schottky D2, which is the usual fuse, surge-clamp and reverse-polarity layout.",
+    "segments": [
+     {
+      "text": "F1 pin 2 feeds both D1 (the 26 V two-way surge diode) and the anode of D2. So the input goes through the fuse first, D1 clamps spikes, and D2 blocks reverse polarity before the regulators. The 26 V surge diode sits below the fuse's 30 V rating. No datasheets were available for D1, D2 or F1, so this is judged from the circuit alone. Check that D1's other pin goes to ground and D2's cathode feeds the regulator input."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "4553532049d0",
+   "content": "96002a95f51bdd4ebed91db26148f74e2b8dea5f",
+   "name": "Net-(D3-A)",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "D3",
+     "num": "2",
+     "pin": "A",
+     "type": "passive",
+     "part": "green",
+     "nc": false
+    },
+    {
+     "ref": "R11",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "220",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "Net-(D3-A)"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "none",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no Vf/current rating (no LCSC code or catalog entry; part_facts can add vf_v and if_max_a)"
+     }
+    ],
+    "passed": []
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "LED with series resistor",
+    "summary": "The anode of the green LED D3 goes through R11 (220 Ω), which limits its current to a few milliamps from 3.3 V.",
+    "segments": [
+     {
+      "text": "A 220 Ω resistor in series with a green LED gives roughly 4 to 6 mA from 3.3 V, which is a normal indicator current. No LED datasheet was available, so the forward voltage and current limit were not checked. Check that R11's other end goes to the supply or MCU pin you intended, and that D3's cathode goes to ground."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "b6bf23dc5dbb",
+   "content": "30897f5f9cd8e5d1c1e5f71c9f84b5385de524ca",
+   "name": "Net-(NT1-Pad2)",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "NT1",
+     "num": "2",
+     "pin": "2",
+     "type": "passive",
+     "part": "EXC+ sense",
+     "nc": false
+    },
+    {
+     "ref": "R3",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "100 0.1% 25ppm",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "Net-(NT1-Pad2)"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "none",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": []
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "EXC+ into reference filter",
+    "summary": "The EXC+ sense point goes through R3 (100 Ω) into the REFP filter, which is the datasheet's ratiometric setup with an added RC filter.",
+    "segments": [
+     {
+      "text": "The datasheet connects the bridge excitation to the reference pins "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ". NT1 picks up EXC+ at one point, so the reference sees the same voltage as the bridge. R3 is the series resistor of the reference filter. The reference pins draw almost no current (about 500 MΩ), so a 100 Ω resistor adds no meaningful drop "
+     },
+     {
+      "cite": 2
+     },
+     {
+      "text": "."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 28,
+      "quote": "The bridge excitation voltage is connected to the ADC reference input pins (REFP, REFN).",
+      "check": "missing"
+     },
+     {
+      "n": 2,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 18,
+      "quote": "In order to increase the reference input impedance, a switching buffer circuitry is used to reduce the input equivalent capacitance.",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "7f6cf3f39e5c",
+   "content": "93d4dc9feb22c451237e8335c70c2974839fb29e",
+   "name": "Net-(NT2-Pad2)",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "NT2",
+     "num": "2",
+     "pin": "2",
+     "type": "passive",
+     "part": "EXC- sense",
+     "nc": false
+    },
+    {
+     "ref": "R4",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "100 0.1% 25ppm",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "Net-(NT2-Pad2)"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "none",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": []
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "EXC- into reference filter",
+    "summary": "The EXC- sense point goes through R4 (100 Ω) toward REFN, matching R3 on the REFP side so the reference filter is balanced.",
+    "segments": [
+     {
+      "text": "This mirrors the EXC+ side. R4 matches R3 at 100 Ω with 0.1% tolerance, so the reference filter is balanced. The datasheet ties REFN to the bridge's low side "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ". Check that R4's other end lands on U1 pin 15, REFN."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 28,
+      "quote": "The bridge excitation voltage is connected to the ADC reference input pins (REFP, REFN).",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "1f7d2bc425be",
+   "content": "c8ff6931bda53a73dad8ba8cc53f17080746a798",
+   "name": "Net-(U1-AINN1)",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "C1",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF C0G 50V",
+     "nc": false
+    },
+    {
+     "ref": "C3",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "10nF C0G",
+     "nc": false
+    },
+    {
+     "ref": "R2",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "1k 0.1% 25ppm",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "12",
+     "pin": "AINN1",
+     "type": "input",
+     "part": "ADS1232IPWR",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "Net-(U1-AINN1)"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": [
+     "levels match: U1 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Correct input filter, AINN1",
+    "summary": "AINN1 gets the bridge minus signal through R2 (1 kΩ), with C1 across the pair and C3 (10 nF) to ground, matching the AINP1 side.",
+    "segments": [
+     {
+      "text": "Pin 12 is the negative input of channel 1 "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ". R2 and C3 match R1 and C2 on the AINP1 side, and C1 (100 nF C0G) sits across the pair. That gives a differential time constant of about 2 kΩ × 105 nF ≈ 210 µs. The reference filter is about 200 Ω × 1 µF ≈ 200 µs, if C4 sits across REFP and REFN. The two are close, which is what the datasheet asks for "
+     },
+     {
+      "cite": 2
+     },
+     {
+      "text": ". Channel 1 is selected only when A0 and TEMP are low, so check how those pins are driven."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 3,
+      "quote": "Negative analog input channel 1",
+      "check": "missing"
+     },
+     {
+      "n": 2,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 28,
+      "quote": "If these filters are used, match the filter time constants to maintain cancellation of noise common to both signal and reference inputs.",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "2b9781b064ce",
+   "content": "cf24c3ba4130c31d0bce9d83a1b1179ce65919c3",
+   "name": "Net-(U1-AINP1)",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "C1",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF C0G 50V",
+     "nc": false
+    },
+    {
+     "ref": "C2",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "10nF C0G",
+     "nc": false
+    },
+    {
+     "ref": "R1",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "1k 0.1% 25ppm",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "11",
+     "pin": "AINP1",
+     "type": "input",
+     "part": "ADS1232IPWR",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "Net-(U1-AINP1)"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": [
+     "levels match: U1 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Correct input filter, AINP1",
+    "summary": "AINP1 gets the bridge plus signal through R1 (1 kΩ), with C1 across the pair and C2 (10 nF) to ground, matching the AINN1 side.",
+    "segments": [
+     {
+      "text": "Pin 11 is the positive input of channel 1 "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ". The filter matches the AINN1 side. With 5 V excitation the bridge sits near 2.5 V, which is inside the allowed input range at gain 64 or 128 (AGND + 1.5 V to AVDD − 1.5 V) "
+     },
+     {
+      "cite": 2
+     },
+     {
+      "text": "."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 3,
+      "quote": "Positive analog input channel 1",
+      "check": "missing"
+     },
+     {
+      "n": 2,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 17,
+      "quote": "On the other hand, when the PGA gain is set to 64 or 128, the operating input range is limited to (AGND + 1.5 V) to (AVDD – 1.5 V), in order to prevent saturating the differential front-end circuitry and degrading performance.",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "8d81aa7e23cc",
+   "content": "712e8ac527b11dc50418b1ac5e57650db3f8e07b",
+   "name": "XTAL1)",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "U1",
+     "num": "3",
+     "pin": "CLKIN/XTAL1",
+     "type": "bidirectional",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "Y1",
+     "num": "1",
+     "pin": "1",
+     "type": "passive",
+     "part": "4.9152MHz 20pF",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "Net-(U1-CLKIN/XTAL1)"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [],
+    "passed": [
+     "levels match: U1 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Crystal on XTAL1, correct",
+    "summary": "The 4.9152 MHz crystal Y1 goes to CLKIN/XTAL1, as the datasheet asks, with no load capacitors.",
+    "segments": [
+     {
+      "text": "The datasheet puts a 4.9152 MHz crystal across CLKIN/XTAL1 and XTAL2 "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ", with no load capacitors "
+     },
+     {
+      "cite": 2
+     },
+     {
+      "text": ". This net has only Y1 and the pin, so that matches. The \"20pF\" in the value is the crystal's load rating, like the ECS-49-20 parts the datasheet recommends. Check that Y1 pin 2 goes to XTAL2 (pin 4), and keep the crystal close to the chip."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 19,
+      "quote": "For crystal operation, connect the 4.9152-MHz crystal across the CLKIN/XTAL1 and XTAL2 pins.",
+      "check": "missing"
+     },
+     {
+      "n": 2,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 19,
+      "quote": "No external capacitors are used with the crystal.",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "1d90395bb9f7",
+   "content": "390ed67795c1a5361cb3ac91b574887c90632041",
+   "name": "Net-(U1-REFP)",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "C4",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "1uF X7R 50V",
+     "nc": false
+    },
+    {
+     "ref": "C5",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "100nF",
+     "nc": false
+    },
+    {
+     "ref": "R3",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "100 0.1% 25ppm",
+     "nc": false
+    },
+    {
+     "ref": "U1",
+     "num": "16",
+     "pin": "REFP",
+     "type": "input",
+     "part": "ADS1232IPWR",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "Net-(U1-REFP)"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": [
+     "levels match: U1 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Filtered excitation on REFP",
+    "summary": "REFP gets EXC+ through R3 with C4 (1 µF) and C5 (100 nF), which is right as long as U1's AVDD is on the same 5 V rail.",
+    "segments": [
+     {
+      "text": "Pin 16 is the positive reference input "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ". The reference can be as high as AVDD "
+     },
+     {
+      "cite": 2
+     },
+     {
+      "text": ", but REFP must not exceed AVDD by more than 100 mV "
+     },
+     {
+      "cite": 3
+     },
+     {
+      "text": ". The design rules marked U1 as a 3.3 V part. If U1's AVDD were on 3.3 V, a 5 V excitation on REFP would break that limit. So check that AVDD (pin 18) is on +5VA, the same rail as the excitation. C4 and C5 are the reference filter capacitors. C4 should sit across REFP and REFN so its time constant matches the input filter."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 3,
+      "quote": "Positive reference input",
+      "check": "missing"
+     },
+     {
+      "n": 2,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 28,
+      "quote": "The bridge excitation voltage is connected to the ADC reference input pins (REFP, REFN).",
+      "check": "missing"
+     },
+     {
+      "n": 3,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 18,
+      "quote": "To prevent these diodes from turning on, make sure the voltages on the reference pins do not go below AGND by more than 100 mV; and likewise, do not exceed AVDD by 100 mV:",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "9445ba8de15d",
+   "content": "0555bbfc1e9e215ce42acc1c0e27e8c8f0e4d260",
+   "name": "Net-(U1-XTAL2)",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "U1",
+     "num": "4",
+     "pin": "XTAL2",
+     "type": "bidirectional",
+     "part": "ADS1232IPWR",
+     "nc": false
+    },
+    {
+     "ref": "Y1",
+     "num": "2",
+     "pin": "2",
+     "type": "passive",
+     "part": "4.9152MHz 20pF",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "Net-(U1-XTAL2)"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [],
+    "passed": [
+     "levels match: U1 3.3 V"
+    ]
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Crystal correctly on XTAL2",
+    "summary": "Y1 pin 2 goes to the ADS1232 XTAL2 pin with no load capacitors, which is what the datasheet asks for with a 4.9152 MHz crystal.",
+    "segments": [
+     {
+      "text": "XTAL2 is the ADS1232's second crystal pin "
+     },
+     {
+      "cite": 1
+     },
+     {
+      "text": ". The datasheet says to put the 4.9152 MHz crystal across CLKIN/XTAL1 and XTAL2 "
+     },
+     {
+      "cite": 2
+     },
+     {
+      "text": ", and it says not to add load capacitors "
+     },
+     {
+      "cite": 3
+     },
+     {
+      "text": ". This net has only the crystal on it, so that is right. The datasheet's recommended crystals are ECS-49-20 parts, which are 20 pF load types, so a 20 pF crystal fits. Keep Y1 very close to U1, and don't use XTAL2 to drive any other part."
+     }
+    ],
+    "cites": [
+     {
+      "n": 1,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 4,
+      "quote": "External crystal connection 2",
+      "check": "missing"
+     },
+     {
+      "n": 2,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 19,
+      "quote": "For crystal operation, connect the 4.9152-MHz crystal across the CLKIN/XTAL1 and XTAL2 pins.",
+      "check": "missing"
+     },
+     {
+      "n": 3,
+      "kind": "pdf",
+      "path": "",
+      "url": "",
+      "sha256": "",
+      "doc": "U1 datasheet",
+      "page": 19,
+      "quote": "No external capacitors are used with the crystal.",
+      "check": "missing"
+     }
+    ],
+    "error": ""
+   }
+  },
+  {
+   "id": "10f3f008a322",
+   "content": "a091e2f79054b0781264c9b066ea13365683b079",
+   "name": "Net-(U3-ADJ)",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "R5",
+     "num": "2",
+     "pin": "",
+     "type": "passive",
+     "part": "220",
+     "nc": false
+    },
+    {
+     "ref": "R6",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "1k",
+     "nc": false
+    },
+    {
+     "ref": "U3",
+     "num": "1",
+     "pin": "ADJ",
+     "type": "input",
+     "part": "LM317 DPAK",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "Net-(U3-ADJ)"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "none",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     },
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": []
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Standard LM317 divider at ADJ",
+    "summary": "The 220 ohm and 1k resistors meet at ADJ as a normal LM317 feedback divider, giving about 6.9 V if R5 goes to OUT and R6 goes to ground.",
+    "segments": [
+     {
+      "text": "This is the usual LM317 setup: a 220 ohm resistor from OUT to ADJ and a larger resistor from ADJ to ground. With 1k at the bottom, the output is about 1.25 V × (1 + 1000/220), which is roughly 6.9 V. That is a sensible input for the 5 V LP2985 that follows. I could not check the far ends of R5 and R6 from this net. Make sure R5's other end is on the LM317 OUT pin and R6's other end is on ground. If they are swapped, the output will be only about 1.5 V. I had no LM317 datasheet, so this is from general knowledge of the part."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "c3081cca23f3",
+   "content": "b982f2bc2e5f3c34738d8d0ecb1c74e4225c7bee",
+   "name": "Net-(U4-BP)",
+   "kind": "Signal",
+   "part": null,
+   "pins": [
+    {
+     "ref": "C14",
+     "num": "1",
+     "pin": "",
+     "type": "passive",
+     "part": "10nF C0G",
+     "nc": false
+    },
+    {
+     "ref": "U4",
+     "num": "4",
+     "pin": "BP",
+     "type": "input",
+     "part": "LP2985A-50DBVR",
+     "nc": false
+    }
+   ],
+   "nets": [
+    "Net-(U4-BP)"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "none",
+    "items": [
+     {
+      "check": "",
+      "text": "Not checked: no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)"
+     }
+    ],
+    "passed": []
+   },
+   "ai": {
+    "status": "ok",
+    "verdict": "Noise bypass capacitor correct",
+    "summary": "A 10 nF C0G capacitor on the LP2985 BP pin is the usual noise-bypass part, provided its other end goes to ground.",
+    "segments": [
+     {
+      "text": "On the LP2985, pin 4 (BP) is the noise-bypass pin. The part is normally used with a 10 nF capacitor from BP to ground to lower output noise. That helps a precision ADC supply. A C0G (low-leakage) capacitor is a good choice here. Don't connect anything else to BP. Check that C14's other end goes to ground. I had no LP2985 datasheet, so this is from general knowledge of the part."
+     }
+    ],
+    "cites": [],
+    "error": ""
+   }
+  },
+  {
+   "id": "unused:/0a1d5995-200b-4445-81f3-1f84418721f5",
+   "content": "fce60caaaf68b5ebf1e9c7878290d92c2ebe90c8",
+   "name": "Unused pins of U2",
+   "kind": "Unused pins",
+   "part": "U2",
+   "pins": [
+    {
+     "ref": "U2",
+     "num": "1",
+     "pin": "PB7/PB8",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": true,
+     "net": "unconnected-(U2-PB7/PB8-Pad1)"
+    },
+    {
+     "ref": "U2",
+     "num": "2",
+     "pin": "PB9/PC14",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": true,
+     "net": "unconnected-(U2-PB9/PC14-Pad2)"
+    },
+    {
+     "ref": "U2",
+     "num": "3",
+     "pin": "PC15",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": true,
+     "net": "unconnected-(U2-PC15-Pad3)"
+    },
+    {
+     "ref": "U2",
+     "num": "8",
+     "pin": "PA1",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": true,
+     "net": "unconnected-(U2-PA1-Pad8)"
+    },
+    {
+     "ref": "U2",
+     "num": "20",
+     "pin": "PB3/PB4/PB5/PB6",
+     "type": "bidirectional",
+     "part": "STM32G030F6P6",
+     "nc": true,
+     "net": "unconnected-(U2-PB3/PB4/PB5/PB6-Pad20)"
+    }
+   ],
+   "nets": [
+    "unconnected-(U2-PB7/PB8-Pad1)",
+    "unconnected-(U2-PB9/PC14-Pad2)",
+    "unconnected-(U2-PC15-Pad3)",
+    "unconnected-(U2-PA1-Pad8)",
+    "unconnected-(U2-PB3/PB4/PB5/PB6-Pad20)"
+   ],
+   "erc": {
+    "status": "ok",
+    "items": []
+   },
+   "rules": {
+    "status": "ok",
+    "items": [],
+    "passed": [
+     "nothing required on this pin"
+    ]
+   },
+   "ai": {
+    "status": "none",
+    "verdict": "",
+    "summary": "Not reviewed",
+    "segments": [],
+    "cites": [],
+    "error": ""
+   }
+  }
+ ]
+}

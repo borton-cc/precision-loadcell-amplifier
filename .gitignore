@@ -1,0 +1,42 @@
+# --- Borton / KiCad local state -------------------------------------------
+# Automatic snapshots (has its own internal git repo) and timestamped backups
+.history/
+backups/
+*-backups/
+
+# Per-user view settings (open layers, zoom, selection filter)
+*.kicad_prl
+
+# Caches, lock files, autosaves
+fp-info-cache
+*.lck
+~*.lck
+_autosave-*
+\#auto_saved_files\#
+*.bak
+*.bck
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*-save.pro
+*-save.kicad_pcb
+*.tmp
+
+# --- Firmware build output -------------------------------------------------
+firmware/**/build/
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+
+# --- Tooling / OS ------------------------------------------------------------
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+%TF.GenerationSoftware,Borton,Pcbnew,10.99.0-unknown*%
+%TF.CreationDate,2026-12-02T13:07:29+06:00*%
+%TF.ProjectId,precision-loadcell-amplifier,70726563-6973-4696-9f6e-2d6c6f616463,rev?*%
+%TF.SameCoordinates,Original*%
+%TF.FileFunction,Profile,NP*%
+%FSLAX46Y46*%
+G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
+G04 Created by Borton (PCBNEW 10.99.0-unknown) date 2026-12-02 13:07:29*
+%MOMM*%
+%LPD*%
+G01*
+G04 APERTURE LIST*
+%TA.AperFunction,Profile*%
+%ADD10C,0.050000*%
+%TD*%
+G04 APERTURE END LIST*
+D10*
+X118500000Y-82500000D02*
+X178500000Y-82500000D01*
+X178500000Y-127500000D01*
+X118500000Y-127500000D01*
+X118500000Y-82500000D01*
+M02*

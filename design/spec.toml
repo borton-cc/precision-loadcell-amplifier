@@ -1,0 +1,27 @@
+[power]
+input_v_min = 12
+input_v_max = 26
+max_current_a = 0.05
+
+[loads]
+"+5VA" = 0.018
+"+3V3" = 0.01
+VPRE = 0.04
+
+[analog]
+bridge_ohm = 350
+sensitivity_mv_per_v = 2
+excitation_v = 5
+full_scale_mv = 10
+adc_gain = 128
+data_rate_sps = "10 (80 selectable)"
+target_accuracy_pct_fs = 0.1
+
+[board]
+layers = 2
+width_mm = 60
+height_mm = 45
+
+[fab]
+house = "JLCPCB"
+assembly = "SMD by JLC; screw terminals and headers hand-soldered"

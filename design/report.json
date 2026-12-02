@@ -1,0 +1,707 @@
+{
+ "bench": [
+  {
+   "expect": "3.3 V \u00b15%",
+   "measured": "",
+   "what": "+3V3 voltage",
+   "where": "U1.DVDD"
+  }
+ ],
+ "bom_line": "BOM $6.45/board (catalog parts) \u00b7 all in stock",
+ "checks_run": [
+  "drc",
+  "erc",
+  "i2c.pullups",
+  "kicad-happy",
+  "pins.unused",
+  "power.decoupling",
+  "power.pins_connected",
+  "power.regulator",
+  "safety.cap_voltage",
+  "safety.led_current",
+  "safety.resistor_power",
+  "signal.logic_levels",
+  "sim.cm_filter",
+  "sim.diff_filter"
+ ],
+ "counts": {
+  "fatal": 1,
+  "passed": 9,
+  "unchecked": 35,
+  "warning": 0
+ },
+ "findings": [
+  {
+   "check": "drc.unconnected_items",
+   "limit": null,
+   "message": "20x unconnected_items: warning: silk_edge_clearance: Silkscreen clipped by board edge [Rectangle on Edge.Cuts; Segment of J2 on F.Silkscreen]",
+   "pins": [],
+   "severity": "fatal",
+   "source": "drc",
+   "status": "issue",
+   "unit": "",
+   "value": null,
+   "where": []
+  },
+  {
+   "check": "power.regulator",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "U3"
+   ]
+  },
+  {
+   "check": "power.regulator",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "U4"
+   ]
+  },
+  {
+   "check": "power.regulator",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "U5"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C1"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C10"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C11"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C12"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C13"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C14"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C15"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C16"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C17"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C18"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C19"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C2"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C20"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C21"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C22"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C23"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C24"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C3"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C4"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C5"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C6"
+   ]
+  },
+  {
+   "check": "safety.cap_voltage",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "C7"
+   ]
+  },
+  {
+   "check": "safety.led_current",
+   "limit": null,
+   "message": "no Vf/current rating (no LCSC code or catalog entry; part_facts can add vf_v and if_max_a)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "D3",
+    "R11"
+   ]
+  },
+  {
+   "check": "safety.resistor_power",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "R1"
+   ]
+  },
+  {
+   "check": "safety.resistor_power",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "R11"
+   ]
+  },
+  {
+   "check": "safety.resistor_power",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "R2"
+   ]
+  },
+  {
+   "check": "safety.resistor_power",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "R3"
+   ]
+  },
+  {
+   "check": "safety.resistor_power",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "R4"
+   ]
+  },
+  {
+   "check": "safety.resistor_power",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "R5"
+   ]
+  },
+  {
+   "check": "safety.resistor_power",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "R6"
+   ]
+  },
+  {
+   "check": "safety.resistor_power",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "R7"
+   ]
+  },
+  {
+   "check": "safety.resistor_power",
+   "limit": null,
+   "message": "no rating (no LCSC code or catalog entry; part_facts can add it from the datasheet)",
+   "pins": [],
+   "severity": "info",
+   "source": "ours",
+   "status": "unchecked",
+   "unit": "",
+   "value": null,
+   "where": [
+    "R8"
+   ]
+  }
+ ],
+ "metrics": [],
+ "passed": 9,
+ "simulations": [
+  {
+   "chart": "sim/diff_filter.svg",
+   "entry": {
+    "drive": [
+     {
+      "ac": 0.5,
+      "net": "/SIG_P"
+     },
+     {
+      "ac": -0.5,
+      "net": "/SIG_N"
+     }
+    ],
+    "kind": "ac",
+    "measure": {
+     "att_20k": {
+      "at": 20000,
+      "max": -25,
+      "what": "gain_db_at"
+     },
+     "f3db": {
+      "max": 836,
+      "min": 684,
+      "what": "bandwidth_hz"
+     },
+     "loss_10hz": {
+      "at": 10,
+      "min": -0.01,
+      "what": "gain_db_at"
+     }
+    },
+    "name": "diff_filter",
+    "probe": [
+     "/AINP"
+    ],
+    "refs": [
+     "R1",
+     "R2",
+     "C1",
+     "C2",
+     "C3"
+    ],
+    "sweep": {
+     "points": 50,
+     "start": 1,
+     "stop": 1000000
+    },
+    "title": "Input RC filter, differential (SIG_P +0.5 / SIG_N -0.5, AINP = half of AINP-AINN)"
+   },
+   "measures": [
+    {
+     "fatal": false,
+     "max": 836.0,
+     "min": 684.0,
+     "name": "f3db",
+     "note": "",
+     "ok": true,
+     "status": "pass",
+     "unit": "Hz",
+     "value": 756.206,
+     "what": "bandwidth_hz"
+    },
+    {
+     "fatal": false,
+     "max": -25.0,
+     "min": null,
+     "name": "att_20k",
+     "note": "",
+     "ok": true,
+     "status": "pass",
+     "unit": "dB",
+     "value": -28.43368,
+     "what": "gain_db_at"
+    },
+    {
+     "fatal": false,
+     "max": null,
+     "min": -0.01,
+     "name": "loss_10hz",
+     "note": "",
+     "ok": true,
+     "status": "pass",
+     "unit": "dB",
+     "value": -0.0007560401,
+     "what": "gain_db_at"
+    }
+   ],
+   "ran_at": "2026-12-02T11:55:45",
+   "schematic_mtime": 1796190902.077372,
+   "standins": {}
+  },
+  {
+   "chart": "sim/cm_filter.svg",
+   "entry": {
+    "drive": [
+     {
+      "ac": 1,
+      "net": "/SIG_P"
+     },
+     {
+      "ac": 1,
+      "net": "/SIG_N"
+     }
+    ],
+    "kind": "ac",
+    "measure": {
+     "att_100k": {
+      "at": 100000,
+      "max": -15,
+      "what": "gain_db_at"
+     },
+     "f3db": {
+      "max": 18000,
+      "min": 14000,
+      "what": "bandwidth_hz"
+     }
+    },
+    "name": "cm_filter",
+    "probe": [
+     "/AINP"
+    ],
+    "refs": [
+     "R1",
+     "R2",
+     "C1",
+     "C2",
+     "C3"
+    ],
+    "sweep": {
+     "points": 50,
+     "start": 10,
+     "stop": 10000000
+    },
+    "title": "Input RC filter, common mode"
+   },
+   "measures": [
+    {
+     "fatal": false,
+     "max": 18000.0,
+     "min": 14000.0,
+     "name": "f3db",
+     "note": "",
+     "ok": true,
+     "status": "pass",
+     "unit": "Hz",
+     "value": 15877.810000000001,
+     "what": "bandwidth_hz"
+    },
+    {
+     "fatal": false,
+     "max": -15.0,
+     "min": null,
+     "name": "att_100k",
+     "note": "",
+     "ok": true,
+     "status": "pass",
+     "unit": "dB",
+     "value": -16.07224,
+     "what": "gain_db_at"
+    }
+   ],
+   "ran_at": "2026-12-02T11:55:14",
+   "schematic_mtime": 1796190902.077372,
+   "standins": {}
+  }
+ ]
+}
